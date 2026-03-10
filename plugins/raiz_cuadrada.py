@@ -1,12 +1,6 @@
 import math
-from core.interfaces import IOperation
-
-class RaizCuadrada(IOperation):
-    def get_name(self) -> str:
-        return "raiz cuadrada"
-    
-    def execute(self, *args):
-        numero = args[0]
-        if numero < 0:
-            raise ValueError("No se puede cudratizar")
-        return math.sqrt(numero)
+def setup(bus):
+    def handle(d):
+        if d["op"] == "raiz_cuadrada":
+            bus.publish("operation_completed", {"res": math.sqrt(d["a"])})
+    bus.subscribe("request_operation", handle)

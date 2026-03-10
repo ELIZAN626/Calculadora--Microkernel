@@ -1,9 +1,5 @@
-from core.interfaces import IOperation
-
-class Multiplicacion(IOperation):
-    def get_name(self) -> str:
-        return "multiplicacion"
-    
-    def execute(self, *args):
-        a, b = args
-        return a * b
+def setup(bus):
+    def handle(d):
+        if d["op"] == "multiplicacion":
+            bus.publish("operation_completed", {"res": d["a"] * d["b"]})
+    bus.subscribe("request_operation", handle)

@@ -1,8 +1,5 @@
-from core.interfaces import IOperation
-
-class Suma(IOperation):
-    def get_name(self) -> str:
-        return "suma"
-    
-    def execute(self, *args):
-        return sum(args)
+def setup(bus):
+    def handle(d):
+        if d["op"] == "suma":
+            bus.publish("operation_completed", {"res": d["a"] + d["b"]})
+    bus.subscribe("request_operation", handle)
